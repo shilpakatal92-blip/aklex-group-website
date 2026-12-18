@@ -1,0 +1,4 @@
+fastapi
+uvicorn
+sqalalchemy
+psycopg2-binary
