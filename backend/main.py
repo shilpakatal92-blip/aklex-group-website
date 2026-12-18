@@ -2,12 +2,16 @@
 from fastapi import FastAPI, Depends, Body
 from sqlalchemy.orm import Session
 
-import models
-from database import engine, SessionLocal, Base
 
+try:
+    from backend import models, schemas
+    from backend.database import engine, SessionLocal
+except ImportError:
+    import models, schemas
+    from database import engine, SessionLocal
 app = FastAPI(title="AKLEX GROUP")
 
-Base.metadata.create_all(bind=engine)
+ model.Base.metadata.create_all(bind=engine)
 
 def get_db():
     db = SessionLocal()
@@ -75,6 +79,12 @@ def register_employee(
     db.refresh(employee)
 
     return {
-        "message": "Employee registered successfully",
-        "employee_id": employee.id
+            return FileResponse(Path(__file__).parent.parent / "index.html")
     }
+@app.get("/style.css")
+def style():
+    return FileResponse(Path(__file__).parent.parent / "style.css")
+
+@app.get("/script.js")
+def script():
+    return FileResponse(Path(__file__).parent.parent / "script.js")
